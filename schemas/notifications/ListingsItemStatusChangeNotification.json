@@ -1,29 +1,27 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema",
-  "title": "Listings Item Status Change Notification",
-  "description": "To be delivered when the status (e.g. buyability, discoverability) of a listings item changes.",
+  "title": "Listings Item Submission Status Changed Notification",
+  "description": "To be delivered when the submission status of a listings item changes.",
   "type": "object",
   "examples": [
     {
       "NotificationVersion": "1.0",
-      "NotificationType": "LISTINGS_ITEM_STATUS_CHANGE",
+      "NotificationType": "LISTINGS_ITEM_SUBMISSION_STATUS_CHANGED",
       "PayloadVersion": "1.0",
       "EventTime": "2021-02-03T18:59:30.194Z",
       "Payload": {
-        "SellerId": "A3AYAZLIQ7AX77",
-        "MarketplaceId": "ATVPDKIKX0DER",
-        "Asin": "BT6RZ7JM4H",
+        "SellerId": "AXXXXXXXXXXXXX",
+        "MarketplaceIds": [
+          "ATVPDKIKX0DER"
+        ],
         "Sku": "NLS-SHOES-03",
-        "CreatedDate": "2021-02-03T18:50:26.196Z",
-        "Status": [
-          "BUYABLE",
-          "DISCOVERABLE"
-        ]
+        "SubmissionId": "9bba6a01477c43f8ac68fc89134e523a",
+        "SubmissionStatus": "COMPLETE"
       },
       "NotificationMetadata": {
         "ApplicationId": "amzn1.sellerapps.app.f108f511-eeac-46a6-b125-bcb752069ed0",
         "SubscriptionId": "93b098e1-c42-2f45-93a1-78910a6a8369",
-        "PublishTime": "2021-02-03T18:59:30.194Z",
+        "PublishTime": "2021-02-03T18:59:48.768Z",
         "NotificationId": "8e009934-da2c-4f9c-9bc7-93f23b7e1f60"
       }
     }
@@ -49,7 +47,7 @@
       "type": "string",
       "title": "Notification Type",
       "description": "The type of the notification.",
-      "enum": ["LISTINGS_ITEM_STATUS_CHANGED"]
+      "enum": ["LISTINGS_ITEM_SUBMISSION_STATUS_CHANGED"]
     },
     "PayloadVersion": {
       "type": "string",
@@ -74,45 +72,42 @@
       "description": "The details of this notification.",
       "examples": [
         {
-          "SellerId": "A3AYAZLIQ7AX77",
-          "MarketplaceId": "ATVPDKIKX0DER",
-          "Asin": "BT6RZ7JM4H",
+          "SellerId": "AXXXXXXXXXXXXX",
+          "MarketplaceIds": [
+            "ATVPDKIKX0DER"
+          ],
           "Sku": "NLS-SHOES-03",
-          "CreatedDate": "2021-02-03T18:50:26.196Z",
-          "Status": [
-            "BUYABLE",
-            "DISCOVERABLE"
-          ]
+          "SubmissionId": "9bba6a01477c43f8ac68fc89134e523a",
+          "SubmissionStatus": "COMPLETE"
         }
       ],
       "required": [
         "SellerId",
         "Sku",
-        "Status"
+        "SubmissionId",
+        "SubmissionStatus"
       ],
       "properties": {
         "SellerId": {
           "type": "string",
           "title": "Seller ID",
-          "description": "Selling partner identifier, such as a merchant account, of the affected listings item.",
+          "description": "Selling partner identifier, such as a merchant account or vendor code, of the affected listings item.",
           "examples": [
-            "A3AYAZLIQ7AX77"
+            "AXXXXXXXXXXXXX",
+            "TXXXX"
           ]
         },
-        "MarketplaceId": {
-          "type": "string",
-          "title": "Marketplace ID",
-          "description": "Amazon marketplace identifier of the affected listings item.",
+        "MarketplaceIds": {
+          "type": "array",
+          "title": "Marketplace IDs",
+          "description": "Amazon marketplace identifiers of the affected listings item.",
+          "items": {
+            "type": "string"
+          },
           "examples": [
-            "ATVPDKIKX0DER"
-          ]
-        },
-        "Asin": {
-          "type": "string",
-          "title": "ASIN",
-          "description": "The Amazon Standard Identification Number (ASIN) identifier of the catalog item associated with the listings item.",
-          "examples": [
-            "BT6RZ7JM4H"
+            [
+              "ATVPDKIKX0DER"
+            ]
           ]
         },
         "Sku": {
@@ -123,47 +118,34 @@
             "NLS-SHOES-03"
           ]
         },
-        "CreatedDate": {
+        "SubmissionId": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created Date",
-          "description": "Timestamp of when the listings item was created, formatted as ISO8601 date-time.",
+          "title": "Submission ID",
+          "description": "Identifier of the listings item submission.",
           "examples": [
-            "2021-02-03T18:50:26.196Z"
+            "9bba6a01477c43f8ac68fc89134e523a"
           ]
         },
-        "Status": {
-          "type": "array",
-          "title": "Status",
-          "description": "Array of status states currently associated with the affected listings item. The absence of a value indicates the status state is not currently applicable to the listings item. For example, if \"BUYABLE\" is not present, the listings item is not currently buyable.",
-          "items": {
-            "type": "string",
-            "enum": [
-              "BUYABLE",
-              "DISCOVERABLE",
-              "DELETED"
-            ],
-            "x-docgen-enum-table-extension": [
-              {
-                "value": "BUYABLE",
-                "description": "When provided, the listings item is buyable. When omitted, the listings item is non-buyable."
-              },
-              {
-                "value": "DISCOVERABLE",
-                "description": "When provided, the listings item is discoverable. When omitted, the listings item is non-discoverable."
-              },
-              {
-                "value": "DELETED",
-                "description": "When provided, the listings item is deleted. When omitted, the listings item is non-deleted."
-              }
-            ]
-          },
-          "uniqueItems": true,
+        "SubmissionStatus": {
+          "type": "string",
+          "title": "Submission Status",
+          "description": "The status of the listings item submission.",
+          "enum": [
+            "COMPLETE",
+            "FAILED"
+          ],
+          "x-docgen-enum-table-extension": [
+            {
+              "value": "COMPLETE",
+              "description": "The listings item submission has been processed."
+            },
+            {
+              "value": "FAILED",
+              "description": "The listings item submission failed to be processed."
+            }
+          ],
           "examples": [
-            [
-              "BUYABLE",
-              "DISCOVERABLE"
-            ]
+            "COMPLETE"
           ]
         }
       }
