@@ -26,7 +26,6 @@
   "paths": {
     "/orders/2026-01-01/orders": {
       "get": {
-        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
         "tags": [
           "searchOrders"
         ],
@@ -461,6 +460,8 @@
                           "asin": "B08N5WRWNW",
                           "title": "Echo Dot (4th Gen) | Smart speaker with Alexa | Charcoal",
                           "sellerSku": "ECHO-DOT-4-CHARCOAL",
+                          "harmonizedSystemCode": "8518210000",
+                          "countryOfOrigin": "CN",
                           "condition": {
                             "conditionType": "NEW",
                             "conditionSubtype": "NEW",
@@ -1381,7 +1382,6 @@
     },
     "/orders/2026-01-01/orders/{orderId}": {
       "get": {
-        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
         "tags": [
           "getOrder"
         ],
@@ -2081,6 +2081,9 @@
                         "fulfilledBy": "MERCHANT",
                         "fulfillmentServiceLevel": "STANDARD"
                       },
+                      "preFulfillment": {
+                        "preFulfillmentStatus": "ACKNOWLEDGED"
+                      },
                       "orderItems": [
                         {
                           "orderItemId": "11498765431234",
@@ -2099,7 +2102,17 @@
                                 "amount": "39.99",
                                 "currencyCode": "USD"
                               }
-                            }
+                            },
+                            "itemIdentifiers": [
+                              {
+                                "type": "VIN",
+                                "value": "9BWZZZ377VT004251"
+                              },
+                              {
+                                "type": "VRN",
+                                "value": "NYC2E19"
+                              }
+                            ]
                           },
                           "proceeds": {
                             "proceedsTotal": {
@@ -2133,7 +2146,113 @@
                               "orderItemId": "11498765435678",
                               "associationType": "VALUE_ADD_SERVICE"
                             }
-                          ]
+                          ],
+                          "tradeIns": [
+                            {
+                              "product": {
+                                "itemIdentifiers": [
+                                  {
+                                    "type": "VIN",
+                                    "value": "WVWZZZ3CZWE123456"
+                                  },
+                                  {
+                                    "type": "VRN",
+                                    "value": "LM19 DEF"
+                                  }
+                                ],
+                                "brand": "Volkswagen",
+                                "modelName": "Golf",
+                                "modelYear": "2019",
+                                "modelVariant": "R-Line"
+                              },
+                              "condition": {
+                                "usageReadings": [
+                                  {
+                                    "type": "ODOMETER",
+                                    "measurement": {
+                                      "value": 34550,
+                                      "unit": "MILES"
+                                    }
+                                  }
+                                ]
+                              },
+                              "valuation": {
+                                "valuationAmount": {
+                                  "amount": "12500.00",
+                                  "currencyCode": "USD"
+                                },
+                                "loanPayoffAmount": {
+                                  "amount": "3200.00",
+                                  "currencyCode": "USD"
+                                },
+                                "lienholderName": "Barclays Partner Finance",
+                                "valuationUrl": "https://autos.amazon.com/valuations/rpt/abc123-def456"
+                              }
+                            }
+                          ],
+                          "paymentApplication": {
+                            "paymentPreferences": {
+                              "paymentType": "LEASE",
+                              "financeAmount": {
+                                "amount": "22495.00",
+                                "currencyCode": "USD"
+                              },
+                              "financingFeeAmount": {
+                                "amount": "10.00",
+                                "currencyCode": "USD"
+                              },
+                              "totalFinanceCost": {
+                                "amount": "2276.00",
+                                "currencyCode": "USD"
+                              },
+                              "totalPayableAmount": {
+                                "amount": "24771.00",
+                                "currencyCode": "USD"
+                              },
+                              "initialPaymentAmount": {
+                                "amount": "5000.00",
+                                "currencyCode": "USD"
+                              },
+                              "monthlyPaymentAmount": {
+                                "amount": "412.85",
+                                "currencyCode": "USD"
+                              },
+                              "customerAnnualPercentRate": "4.9",
+                              "representativeAnnualPercentRate": "7.4",
+                              "financeDuration": 48,
+                              "annualAllowedUsage": {
+                                "value": 10000,
+                                "unit": "MILES"
+                              },
+                              "excessUsageRate": {
+                                "amount": "0.10",
+                                "currencyCode": "USD"
+                              },
+                              "endOfTermValue": {
+                                "amount": "4954.20",
+                                "currencyCode": "USD"
+                              },
+                              "lenderCode": "BMWFS-US"
+                            },
+                            "applicants": [
+                              {
+                                "type": "PRIMARY",
+                                "firstName": "Jane",
+                                "middleName": "Q",
+                                "lastName": "Doe",
+                                "email": "jane.doe@example.com",
+                                "phone": "+15555550100",
+                                "address": {
+                                  "addressLine1": "123 Any Street",
+                                  "addressLine2": "Apt 4B",
+                                  "city": "Anytown",
+                                  "stateOrRegion": "WA",
+                                  "postalCode": "98101",
+                                  "countryCode": "US"
+                                }
+                              }
+                            ]
+                          }
                         }
                       ]
                     }
@@ -2177,6 +2296,212 @@
                   }
                 }
               ]
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/2026-01-01/orders/{orderId}/cancellation": {
+      "put": {
+        "tags": [
+          "cancelOrder"
+        ],
+        "description": "Cancels the order you specify. Partial cancellations are not supported.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that are applied to the requested operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may receive higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api) in the Selling Partner API documentation.",
+        "operationId": "cancelOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "description": "An Amazon-defined order identifier.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The request body of the `cancelOrder` operation, which includes the reason for the cancellation.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CancelOrderRequest"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Success.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "examples": {
+              "application/json": {}
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "orderId": {
+                        "value": "902-1106328-1059050"
+                      },
+                      "body": {
+                        "value": {
+                          "cancelReasonCode": "NO_INVENTORY"
+                        }
+                      }
+                    }
+                  },
+                  "response": {}
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "type": "string",
+                "description": "Your rate limit (requests per second) for this operation."
+              },
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "orderId": {
+                        "value": "TEST_CASE_400"
+                      },
+                      "body": {
+                        "value": {
+                          "cancelReasonCode": "NO_INVENTORY"
+                        }
+                      }
+                    }
+                  },
+                  "response": {
+                    "errors": [
+                      {
+                        "code": "InvalidInput",
+                        "message": "OrderId: TEST_CASE_400 is invalid, should be in 3-7-7 format."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "The request's Authorization header is not formatted correctly or does not contain a valid token.",
+            "schema": {
+              "$ref": "#/definitions/ErrorList"
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "type": "string",
+                "description": "Unique request reference identifier."
+              }
             }
           },
           "403": {
@@ -2325,6 +2650,55 @@
         }
       }
     },
+    "CancelOrderRequest": {
+      "type": "object",
+      "required": [
+        "cancelReasonCode"
+      ],
+      "properties": {
+        "cancelReasonCode": {
+          "description": "The reason code that specifies why the order is being canceled.",
+          "$ref": "#/definitions/CancelReasonCode"
+        }
+      },
+      "description": "The request body of the `cancelOrder` operation, which includes the reason for the cancellation.",
+      "example": {
+        "cancelReasonCode": "NO_INVENTORY"
+      }
+    },
+    "CancelReasonCode": {
+      "description": "Predefined codes that specify why an order is canceled, used for tracking and reporting purposes.",
+      "type": "string",
+      "enum": [
+        "NO_INVENTORY",
+        "BUYER_CANCELLED",
+        "SHIPPING_ADDRESS_UNDELIVERABLE",
+        "CUSTOMER_EXCHANGE",
+        "PRICING_ERROR"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "NO_INVENTORY",
+          "description": "Cancellation due to insufficient stock."
+        },
+        {
+          "value": "BUYER_CANCELLED",
+          "description": "Cancellation requested by the customer."
+        },
+        {
+          "value": "SHIPPING_ADDRESS_UNDELIVERABLE",
+          "description": "Cancellation due to invalid or inaccessible delivery address."
+        },
+        {
+          "value": "CUSTOMER_EXCHANGE",
+          "description": "Cancellation for product exchange purposes."
+        },
+        {
+          "value": "PRICING_ERROR",
+          "description": "Cancellation due to incorrect product pricing."
+        }
+      ]
+    },
     "Order": {
       "description": "Comprehensive information about a customer order.",
       "type": "object",
@@ -2359,7 +2733,7 @@
         },
         "programs": {
           "type": "array",
-          "description": "Special programs associated with this order that may affect fulfillment or customer experience. \n\n**Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`",
+          "description": "Special programs associated with this order that may affect fulfillment or customer experience. \n\n**Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_GLOBAL_STORE`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`",
           "items": {
             "type": "string"
           }
@@ -2398,6 +2772,10 @@
         "fulfillment": {
           "description": "Information about how this order is being processed and shipped.",
           "$ref": "#/definitions/OrderFulfillment"
+        },
+        "preFulfillment": {
+          "description": "Information about the pre-fulfillment status of an order in the Amazon Autos program. Before fulfillment begins, Amazon asks the seller to confirm whether they intend to fulfill the order, and the seller accepts or rejects the request. For orders outside of Amazon Autos, this object isn't returned.",
+          "$ref": "#/definitions/OrderPreFulfillment"
         },
         "orderItems": {
           "description": "The list of all order items included in this order.",
@@ -2704,6 +3082,17 @@
         "tax": {
           "description": "Tax-related information for this order item.",
           "$ref": "#/definitions/ItemTax"
+        },
+        "tradeIns": {
+          "description": "Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeIn"
+          }
+        },
+        "paymentApplication": {
+          "description": "The customer's payment application for this order item, including how they want to pay and information about each applicant. This object is returned for all payment types, including `CASH`, on orders in the Amazon Autos program.",
+          "$ref": "#/definitions/PaymentApplication"
         }
       }
     },
@@ -2955,6 +3344,52 @@
         }
       ]
     },
+    "OrderPreFulfillment": {
+      "description": "Pre-fulfillment details for the order. Contains the order's current pre-fulfillment status.",
+      "type": "object",
+      "required": [
+        "preFulfillmentStatus"
+      ],
+      "properties": {
+        "preFulfillmentStatus": {
+          "description": "The current pre-fulfillment status of the order.",
+          "$ref": "#/definitions/PreFulfillmentStatus"
+        }
+      }
+    },
+    "PreFulfillmentStatus": {
+      "description": "The order's current pre-fulfillment status. Orders move from `PENDING` to `AWAITING_SELLER_ACTION`, and then to `ACKNOWLEDGED` or `REJECTED` based on the seller's response. Pre-fulfillment happens before fulfillment and is tracked separately from `fulfillment.fulfillmentStatus`.",
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "AWAITING_SELLER_ACTION",
+        "ACKNOWLEDGED",
+        "MODIFICATION_LOCKED",
+        "REJECTED"
+      ],
+      "x-docgen-enum-table-extension": [
+        {
+          "value": "PENDING",
+          "description": "The pre-fulfillment process for this order has not yet been initiated."
+        },
+        {
+          "value": "AWAITING_SELLER_ACTION",
+          "description": "A pre-fulfillment request has been sent to the seller and is waiting for the seller's response."
+        },
+        {
+          "value": "ACKNOWLEDGED",
+          "description": "The seller acknowledged the pre-fulfillment request and intends to fulfill the order."
+        },
+        {
+          "value": "MODIFICATION_LOCKED",
+          "description": "The pre-fulfillment for this order has been locked for modifications to the order. This is not used currently by any program."
+        },
+        {
+          "value": "REJECTED",
+          "description": "The seller rejected the pre-fulfillment request because they don't intend to fulfill the order."
+        }
+      ]
+    },
     "Measurement": {
       "type": "object",
       "description": "Specifies the unit of measure and quantity for items that are sold by weight, volume, length, or other measurements rather than simple count.",
@@ -3097,6 +3532,48 @@
         }
       }
     },
+    "UsageMeasurement": {
+      "type": "object",
+      "description": "Specifies the unit of measure and quantity for a usage reading that indicates how much an item has been used.",
+      "required": [
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string",
+          "description": "The specific unit of measurement used to quantify this usage reading.",
+          "enum": [
+            "MILES",
+            "KILOMETERS",
+            "PERCENT",
+            "COUNT"
+          ],
+          "x-docgen-enum-table-extension": [
+            {
+              "value": "MILES",
+              "description": "The usage reading is expressed as an odometer distance in miles."
+            },
+            {
+              "value": "KILOMETERS",
+              "description": "The usage reading is expressed as an odometer distance in kilometers."
+            },
+            {
+              "value": "PERCENT",
+              "description": "The usage reading is expressed as a percentage, such as battery health."
+            },
+            {
+              "value": "COUNT",
+              "description": "The usage reading is expressed as a count."
+            }
+          ]
+        },
+        "value": {
+          "type": "number",
+          "description": "The numerical quantity or amount of the usage reading in the specified unit."
+        }
+      }
+    },
     "ItemProduct": {
       "description": "Product information for an order item.",
       "type": "object",
@@ -3112,6 +3589,14 @@
         "sellerSku": {
           "description": "The item's seller stock keeping unit (SKU).",
           "$ref": "#/definitions/SKU"
+        },
+        "harmonizedSystemCode": {
+          "description": "The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.",
+          "type": "string"
+        },
+        "countryOfOrigin": {
+          "description": "The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.",
+          "type": "string"
         },
         "condition": {
           "description": "Information about the physical condition and quality of the item being sold.",
@@ -3131,6 +3616,13 @@
         "customization": {
           "description": "Information about any personalization or customization applied to this product.",
           "$ref": "#/definitions/ItemCustomization"
+        },
+        "itemIdentifiers": {
+          "description": "Additional identifiers associated with this product.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ItemIdentifier"
+          }
         }
       }
     },
@@ -3397,6 +3889,243 @@
         "customizedUrl": {
           "description": "The URL of the customized data for custom orders from the Amazon Custom program.",
           "type": "string"
+        }
+      }
+    },
+    "ItemIdentifier": {
+      "description": "Additional product identifier. Each identifier consists of a `type` and a `value`.",
+      "type": "object",
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "description": "The type of identifier.\n\n**Possible values**: `VIN` (vehicle identification number), `VRN` (vehicle registration number), `STOCK_NUMBER` (the seller's stock number)",
+          "type": "string"
+        },
+        "value": {
+          "description": "The identifier's value. For example, the vehicle's VIN when `type` is `VIN`.",
+          "type": "string"
+        }
+      }
+    },
+    "TradeIn": {
+      "description": "Information about a single trade-in item submitted by the customer toward the purchase of an order item. Trade-ins are only present for orders in the Amazon Autos program.",
+      "type": "object",
+      "properties": {
+        "product": {
+          "description": "Information about the product being submitted for trade-in.",
+          "$ref": "#/definitions/TradeInProduct"
+        },
+        "condition": {
+          "description": "Information about the physical condition and quality of the trade-in product.",
+          "$ref": "#/definitions/TradeInCondition"
+        },
+        "valuation": {
+          "description": "The financial appraisal details for the trade-in product.",
+          "$ref": "#/definitions/TradeInValuation"
+        }
+      }
+    },
+    "TradeInProduct": {
+      "description": "Contains details about the trade-in product.",
+      "type": "object",
+      "properties": {
+        "itemIdentifiers": {
+          "description": "Additional identifiers associated with the trade-in product.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ItemIdentifier"
+          }
+        },
+        "brand": {
+          "description": "The brand or manufacturer of the trade-in product.",
+          "type": "string"
+        },
+        "modelName": {
+          "description": "The model name of the trade-in product.",
+          "type": "string"
+        },
+        "modelYear": {
+          "description": "The model year of the trade-in product.",
+          "type": "string"
+        },
+        "modelVariant": {
+          "description": "The variant designation of the trade-in product.",
+          "type": "string"
+        }
+      }
+    },
+    "TradeInCondition": {
+      "description": "Information about the physical condition and quality of a trade-in product.",
+      "type": "object",
+      "properties": {
+        "usageReadings": {
+          "description": "Usage measurements for the trade-in product at the time of valuation.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UsageReading"
+          }
+        }
+      }
+    },
+    "UsageReading": {
+      "description": "A single usage measurement for the trade-in product.",
+      "type": "object",
+      "required": [
+        "type",
+        "measurement"
+      ],
+      "properties": {
+        "type": {
+          "description": "The type of usage measurement.\n\n**Possible values**: `ODOMETER`, `BATTERY_HEALTH`, `CHARGE_CYCLES`",
+          "type": "string"
+        },
+        "measurement": {
+          "description": "The recorded value and its unit of measure.",
+          "$ref": "#/definitions/UsageMeasurement"
+        }
+      }
+    },
+    "TradeInValuation": {
+      "description": "The financial appraisal details for a trade-in product.",
+      "type": "object",
+      "properties": {
+        "valuationAmount": {
+          "description": "The estimated trade-in value of the product.",
+          "$ref": "#/definitions/Money"
+        },
+        "loanPayoffAmount": {
+          "description": "The outstanding loan or finance balance on the trade-in product. Absent when the product is owned outright.",
+          "$ref": "#/definitions/Money"
+        },
+        "valuationUrl": {
+          "description": "The URL to the complete valuation report.",
+          "type": "string"
+        },
+        "lienholderName": {
+          "description": "The name of the lienholder. Present only when a loan payoff amount exists.",
+          "type": "string"
+        }
+      }
+    },
+    "PaymentApplication": {
+      "description": "The customer's payment application for an order item, including how they want to pay (such as `CASH`, `FINANCE`, or `LEASE`) and information about each applicant. Only available for orders in the Amazon Autos program.",
+      "type": "object",
+      "properties": {
+        "paymentPreferences": {
+          "description": "The customer's preferred payment type and terms for this order item, such as the finance amount, initial payment, and total amount payable. These are the preferences the customer stated at checkout, not terms approved by a lender.",
+          "$ref": "#/definitions/PaymentPreferences"
+        },
+        "applicants": {
+          "description": "The list of applicants on the payment application, including personally identifiable information (PII) such as name, email address, phone number, and address.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Applicant"
+          }
+        }
+      }
+    },
+    "PaymentPreferences": {
+      "description": "The customer's preferred payment type and payment terms for an order item. These are the preferences the customer stated at checkout, not terms approved by a lender.",
+      "type": "object",
+      "required": [
+        "paymentType"
+      ],
+      "properties": {
+        "paymentType": {
+          "description": "The customer's preferred way to pay for the item.\n\n- `CASH`: The customer pays for the purchase in full without a lender. Only `paymentType` is returned. Available in the US and UK.\n- `HP` (Hire Purchase): The customer pays an initial deposit, followed by fixed monthly installments over an agreed term. Ownership transfers to the customer after the final payment. Available in the UK.\n- `PCP` (Personal Contract Purchase): The customer pays smaller monthly installments than with `HP`, followed by a larger final payment at the end of the term. At the end of the term, the customer can pay the final payment to keep the vehicle, return the vehicle, or put any equity toward a new purchase. Available in the UK.\n- `FINANCE`: The customer makes fixed payments over an agreed term. Ownership transfers to the customer after the final payment. Available in the US.\n- `LEASE`: The customer pays to use the vehicle over an agreed term and returns it at the end. Ownership doesn't transfer. Available in the US.\n\n**Possible values**: `CASH`, `HP`, `PCP`, `FINANCE`, `LEASE`",
+          "type": "string"
+        },
+        "financeAmount": {
+          "description": "The total amount being financed after deducting the initial payment and offsetting any trade-in equity.",
+          "$ref": "#/definitions/Money"
+        },
+        "financingFeeAmount": {
+          "description": "The financing fee disclosed to the customer and applicable to the finance agreement.",
+          "$ref": "#/definitions/Money"
+        },
+        "totalFinanceCost": {
+          "description": "The total cost of credit over the full finance term, including interest and all other fees specific to the finance agreement. Represents the difference between the sum of all payments and the original financed amount.",
+          "$ref": "#/definitions/Money"
+        },
+        "totalPayableAmount": {
+          "description": "The total sum the customer is obligated to repay over the full finance term, comprising the principal (financed amount), all interest charges, and any applicable fees.",
+          "$ref": "#/definitions/Money"
+        },
+        "initialPaymentAmount": {
+          "description": "The upfront cash deposit (down payment) the customer intends to pay at the point of sale.",
+          "$ref": "#/definitions/Money"
+        },
+        "monthlyPaymentAmount": {
+          "description": "The fixed monthly installment amount payable over the finance term.",
+          "$ref": "#/definitions/Money"
+        },
+        "customerAnnualPercentRate": {
+          "description": "The annual percentage rate (APR) applied to this specific order, expressed as a decimal string (for example, `6.9`).",
+          "$ref": "#/definitions/Decimal"
+        },
+        "representativeAnnualPercentRate": {
+          "description": "The advertised annual percentage rate (APR) that at least 51% of applicants are expected to receive, as mandated by the UK Financial Conduct Authority (FCA) under the Consumer Credit (Advertisements) Regulations 2010. Expressed as a decimal string (for example, `7.4`).",
+          "$ref": "#/definitions/Decimal"
+        },
+        "financeDuration": {
+          "description": "The finance term length, in months (for example, `48`).",
+          "type": "integer"
+        },
+        "annualAllowedUsage": {
+          "description": "The contracted annual usage allowance. Present only when `paymentType` is `PCP` or `LEASE`.",
+          "$ref": "#/definitions/UsageMeasurement"
+        },
+        "excessUsageRate": {
+          "description": "The penalty charged per unit of usage that exceeds the contracted `annualAllowedUsage`, payable at the end of the contract. Present only when `paymentType` is `PCP` or `LEASE`.",
+          "$ref": "#/definitions/Money"
+        },
+        "endOfTermValue": {
+          "description": "The value of the vehicle at the end of the contract. For `PCP`, this is the Guaranteed Future Value (GFV), the optional final balloon payment the customer can pay to take ownership of the vehicle. For `LEASE`, this is the residual value of the vehicle at the end of the lease. Present only when `paymentType` is `PCP` or `LEASE`.",
+          "$ref": "#/definitions/Money"
+        },
+        "lenderCode": {
+          "description": "The identifier code of the finance provider underwriting the agreement (for example, `BMWFS-UK`).",
+          "type": "string"
+        }
+      }
+    },
+    "Applicant": {
+      "description": "Information about an applicant on a payment application.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "The role of the applicant on the payment application.\n\n- `PRIMARY`: The primary applicant.\n- `CO_APPLICANT`: The co-applicant.\n\n**Possible values**: `PRIMARY`, `CO_APPLICANT`",
+          "type": "string"
+        },
+        "firstName": {
+          "description": "The first name of the applicant.",
+          "type": "string"
+        },
+        "middleName": {
+          "description": "The middle name of the applicant.",
+          "type": "string"
+        },
+        "lastName": {
+          "description": "The last name of the applicant.",
+          "type": "string"
+        },
+        "email": {
+          "description": "The email address of the applicant.",
+          "type": "string"
+        },
+        "phone": {
+          "description": "The phone number of the applicant, including the country calling code (for example, `+447700900000`).",
+          "type": "string"
+        },
+        "address": {
+          "description": "The address of the applicant.",
+          "$ref": "#/definitions/CustomerAddress"
         }
       }
     },

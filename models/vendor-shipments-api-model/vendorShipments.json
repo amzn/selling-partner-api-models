@@ -53,7 +53,7 @@
               "application/json": {
                 "payload": {
                   "transactionId": {
-                    "description": "GUID assigned by Amazon to identify this transaction. It will be used in Transaction Status API as reference to get status of this transaction.",
+                    "description": "GUID assigned by Amazon to identify this transaction. The Vendor Retail Procurement Transaction Status API cross-references the `transactionId` to get the status of this transaction.",
                     "type": "string"
                   }
                 }
@@ -280,14 +280,14 @@
         "tags": [
           "vendorShipping"
         ],
-        "description": "Submits one or more shipment request for vendor Orders.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 10 | 10 |\n\nThe `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "description": "Submits one or more shipment requests for vendor orders.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 10 | 10 |\n\nThe `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
         "operationId": "SubmitShipments",
         "summary": "SubmitShipments",
         "parameters": [
           {
             "in": "body",
             "name": "body",
-            "description": "A request to submit shipment request.",
+            "description": "A request to submit a shipment request.",
             "required": true,
             "schema": {
               "$ref": "#/definitions/SubmitShipments"
@@ -746,7 +746,7 @@
           {
             "name": "limit",
             "in": "query",
-            "description": "The limit to the number of records returned. Default value is 50 records.",
+            "description": "The limit to the number of records returned. The default value is 50 records.",
             "required": false,
             "type": "integer",
             "maximum": 50,
@@ -766,11 +766,11 @@
             "x-docgen-enum-table-extension": [
               {
                 "value": "ASC",
-                "description": "Sort in ascending order by shipment creation date."
+                "description": "Sort in ascending order by the shipment creation date."
               },
               {
                 "value": "DESC",
-                "description": "Sort in descending order by shipment creation date."
+                "description": "Sort in descending order by the shipment creation date."
               }
             ]
           },
@@ -784,7 +784,7 @@
           {
             "name": "createdAfter",
             "in": "query",
-            "description": "Get Shipment Details that became available after this timestamp will be included in the result. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments that became available after the specified date-time. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -792,7 +792,7 @@
           {
             "name": "createdBefore",
             "in": "query",
-            "description": "Get Shipment Details that became available before this timestamp will be included in the result. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments that became available before the specified date-time. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -800,7 +800,7 @@
           {
             "name": "shipmentConfirmedBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Shipment confirmed create Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a confirmation date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -808,7 +808,7 @@
           {
             "name": "shipmentConfirmedAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing Shipment confirmed create Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a confirmation date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -816,7 +816,7 @@
           {
             "name": "packageLabelCreatedBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Package label create Date by buyer. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a buyer-created package label date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -824,7 +824,7 @@
           {
             "name": "packageLabelCreatedAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing Package label create Date After by buyer. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a buyer-created package label date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -832,7 +832,7 @@
           {
             "name": "shippedBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Shipped Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments shipped before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -840,7 +840,7 @@
           {
             "name": "shippedAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing Shipped Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments shipped after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -848,7 +848,7 @@
           {
             "name": "estimatedDeliveryBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Estimated Delivery Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with an estimated delivery date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -856,7 +856,7 @@
           {
             "name": "estimatedDeliveryAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing Estimated Delivery Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with an estimated delivery date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -864,7 +864,7 @@
           {
             "name": "shipmentDeliveryBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Shipment Delivery Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a shipment delivery date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -872,7 +872,7 @@
           {
             "name": "shipmentDeliveryAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing Shipment Delivery Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a shipment delivery date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -880,7 +880,7 @@
           {
             "name": "requestedPickUpBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Before Requested pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a requested pickup date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -888,7 +888,7 @@
           {
             "name": "requestedPickUpAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing After Requested pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a requested pickup date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -896,7 +896,7 @@
           {
             "name": "scheduledPickUpBefore",
             "in": "query",
-            "description": "Get Shipment Details by passing Before scheduled pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a scheduled pickup date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -904,7 +904,7 @@
           {
             "name": "scheduledPickUpAfter",
             "in": "query",
-            "description": "Get Shipment Details by passing After Scheduled pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
+            "description": "Filters results to shipments with a scheduled pickup date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -912,35 +912,35 @@
           {
             "name": "currentShipmentStatus",
             "in": "query",
-            "description": "Get Shipment Details by passing Current shipment status.",
+            "description": "Filters results to shipments with the specified shipment status.",
             "required": false,
             "type": "string"
           },
           {
             "name": "vendorShipmentIdentifier",
             "in": "query",
-            "description": "Get Shipment Details by passing Vendor Shipment ID",
+            "description": "Filters results to shipments with the specified vendor shipment identifier.",
             "required": false,
             "type": "string"
           },
           {
             "name": "buyerReferenceNumber",
             "in": "query",
-            "description": "Get Shipment Details by passing buyer Reference ID",
+            "description": "Filters results to shipments with the specified buyer reference identifier.",
             "required": false,
             "type": "string"
           },
           {
             "name": "buyerWarehouseCode",
             "in": "query",
-            "description": "Get Shipping Details based on buyer warehouse code. This value should be same as 'shipToParty.partyId' in the Shipment.",
+            "description": "Filters results to shipments with the specified buyer warehouse code. This value should be same as 'shipToParty.partyId' in the shipment.",
             "required": false,
             "type": "string"
           },
           {
             "name": "sellerWarehouseCode",
             "in": "query",
-            "description": "Get Shipping Details based on vendor warehouse code. This value should be same as 'sellingParty.partyId' in the Shipment.",
+            "description": "Filters results to shipments with the specified vendor warehouse code. This value should be same as 'sellingParty.partyId' in the shipment.",
             "required": false,
             "type": "string"
           }
@@ -1647,7 +1647,7 @@
           {
             "name": "labelCreatedAfter",
             "in": "query",
-            "description": "Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.",
+            "description": "Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -1655,7 +1655,7 @@
           {
             "name": "labelCreatedBefore",
             "in": "query",
-            "description": "Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.",
+            "description": "Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.",
             "required": false,
             "type": "string",
             "format": "date-time"
@@ -1663,21 +1663,21 @@
           {
             "name": "buyerReferenceNumber",
             "in": "query",
-            "description": "Get Shipment labels by passing buyer reference number.",
+            "description": "Filters results to shipment labels with the specified buyer reference number.",
             "required": false,
             "type": "string"
           },
           {
             "name": "vendorShipmentIdentifier",
             "in": "query",
-            "description": "Get Shipment labels by passing vendor shipment identifier.",
+            "description": "Filters results to shipment labels with the specified vendor shipment identifier.",
             "required": false,
             "type": "string"
           },
           {
             "name": "sellerWarehouseCode",
             "in": "query",
-            "description": "Get Shipping labels based on vendor warehouse code. This value must be same as the `sellingParty.partyId` in the shipment.",
+            "description": "Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the `sellingParty.partyId` in the shipment.",
             "required": false,
             "type": "string"
           }
@@ -1956,7 +1956,7 @@
           }
         }
       },
-      "description": "The request schema for the SubmitShipmentConfirmations operation."
+      "description": "The request schema for the `SubmitShipmentConfirmations` operation."
     },
     "SubmitShipments": {
       "type": "object",
@@ -1969,7 +1969,7 @@
           }
         }
       },
-      "description": "The request schema for the SubmitShipments operation."
+      "description": "The request schema for the `SubmitShipments` operation."
     },
     "GetShipmentDetailsResponse": {
       "type": "object",
@@ -1981,7 +1981,7 @@
           "$ref": "#/definitions/ErrorList"
         }
       },
-      "description": "The response schema for the GetShipmentDetails operation."
+      "description": "The errors response schema for the `GetShipmentDetails` operation."
     },
     "GetShipmentLabels": {
       "type": "object",
@@ -1993,11 +1993,11 @@
           "$ref": "#/definitions/ErrorList"
         }
       },
-      "description": "The response schema for the GetShipmentLabels operation."
+      "description": "The errors response schema for the `GetShipmentLabels` operation."
     },
     "ShipmentDetails": {
       "type": "object",
-      "description": "The request schema for the GetShipmentDetails operation.",
+      "description": "The request schema for the `GetShipmentDetails` operation.",
       "properties": {
         "pagination": {
           "$ref": "#/definitions/Pagination"
@@ -2013,14 +2013,14 @@
     },
     "TransportationLabels": {
       "type": "object",
-      "description": "The request schema for the GetShipmentLabels operation.",
+      "description": "The request schema for the `GetShipmentLabels` operation.",
       "properties": {
         "pagination": {
           "$ref": "#/definitions/Pagination"
         },
         "transportLabels": {
           "type": "array",
-          "description": "A list of one or more ShipmentLabels.",
+          "description": "A list of one or more shipment labels.",
           "items": {
             "$ref": "#/definitions/TransportLabel"
           }
@@ -2033,7 +2033,7 @@
       "properties": {
         "nextToken": {
           "type": "string",
-          "description": "A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return."
+          "description": "A generated string used to pass information to your next request. If `nextToken` is returned, pass the value of the `nextToken` to the next request. If `nextToken` is not returned, there are no more shipment items to return."
         }
       }
     },
@@ -2052,11 +2052,11 @@
       "properties": {
         "shipmentIdentifier": {
           "type": "string",
-          "description": "Unique shipment ID (not used over the last 365 days)."
+          "description": "Unique shipment identifier (not used over the last 365 days)."
         },
         "shipmentConfirmationType": {
           "type": "string",
-          "description": "Indicates if this shipment confirmation is the initial confirmation, or intended to replace an already posted shipment confirmation. If replacing an existing shipment confirmation, be sure to provide the identical shipmentIdentifier and sellingParty information as in the previous confirmation.",
+          "description": "Indicates if this shipment confirmation is the initial confirmation, or intended to replace an already posted shipment confirmation. If replacing an existing shipment confirmation, provide the identical `shipmentIdentifier` and `sellingParty` information as the original.",
           "enum": [
             "Original",
             "Replace"
@@ -2083,7 +2083,7 @@
           "x-docgen-enum-table-extension": [
             {
               "value": "TruckLoad",
-              "description": "Truckload shipping is the movement of large amounts of homogeneous cargo, generally the amount necessary to fill an entire semi-trailer or intermodal container."
+              "description": "The movement of large amounts of homogeneous cargo, generally the amount necessary to fill an entire semi-trailer or intermodal container."
             },
             {
               "value": "LessThanTruckLoad",
@@ -2091,7 +2091,7 @@
             },
             {
               "value": "SmallParcel",
-              "description": "Small parcel shipments are under 70 pounds per and shipped in your own packaging or carrier supplied boxes."
+              "description": "Small parcel shipments are under 70 pounds per parcel and shipped in your own packaging or carrier-supplied boxes."
             }
           ]
         },
@@ -2144,7 +2144,7 @@
         },
         "amazonReferenceNumber": {
           "type": "string",
-          "description": "The Amazon Reference Number is a unique identifier generated by Amazon for all Collect/WePay shipments when you submit  a routing request. This field is mandatory for Collect/WePay shipments."
+          "description": "The unique identifier generated by Amazon for all Collect/WePay shipments when you submit a routing request. This field is mandatory for Collect/WePay shipments."
         },
         "shipmentConfirmationDate": {
           "type": "string",
@@ -2159,18 +2159,18 @@
         "estimatedDeliveryDate": {
           "type": "string",
           "format": "date-time",
-          "description": "The date and time on which the shipment is estimated to reach buyer's warehouse. It needs to be an estimate based on the average transit time between ship from location and the destination. The exact appointment time will be provided by the buyer and is potentially not known when creating the shipment confirmation."
+          "description": "The date and time on which the shipment is estimated to reach the buyer's warehouse. It needs to be an estimate based on the average transit time between ship from location and the destination. The exact appointment time will be provided by the buyer and is potentially not known when creating the shipment confirmation."
         },
         "sellingParty": {
-          "description": "Name/Address and tax details of the selling party.",
+          "description": "The name, address, and tax details of the selling party.",
           "$ref": "#/definitions/PartyIdentification"
         },
         "shipFromParty": {
-          "description": "Name/Address and tax details of the ship from party.",
+          "description": "The name, address, and tax details of the ship-from party.",
           "$ref": "#/definitions/PartyIdentification"
         },
         "shipToParty": {
-          "description": "Name/Address of the destination warehouse where the shipment is being shipped to.",
+          "description": "The name and address of the destination warehouse where the shipment is being shipped to.",
           "$ref": "#/definitions/PartyIdentification"
         },
         "shipmentMeasurements": {
@@ -2217,11 +2217,11 @@
       "properties": {
         "vendorShipmentIdentifier": {
           "type": "string",
-          "description": "Unique Transportation ID created by Vendor (Should not be used over the last 365 days)."
+          "description": "Unique transportation identifier created by the vendor (Should not be used over the last 365 days)."
         },
         "transactionType": {
           "type": "string",
-          "description": "Indicates the type of transportation request (for example, `New` or `Cancel`). Each `transactionType` has a unique set of operations and there are corresponding details to be populated for each operation.",
+          "description": "Indicates the type of transportation request (for example, `New` or `Cancel`). Each `transactionType` has a unique set of operations with corresponding details for each operation.",
           "enum": [
             "New",
             "Cancel"
@@ -2229,25 +2229,25 @@
           "x-docgen-enum-table-extension": [
             {
               "value": "New",
-              "description": "Initial shipment Request."
+              "description": "Initial shipment request."
             },
             {
               "value": "Cancel",
-              "description": "Cancel existing shipment Request message. should be used only to cancel Shipment request"
+              "description": "Cancel an existing shipment request."
             },
             {
               "value": "Confirm",
-              "description": "Confirm the original Transport Request confirmation message."
+              "description": "Confirm the original transport request."
             },
             {
               "value": "PackageLabelRequest",
-              "description": "Label request the original Transport Request confirmation message."
+              "description": "Requests a package label for a confirmed transport request."
             }
           ]
         },
         "buyerReferenceNumber": {
           "type": "string",
-          "description": "The buyer Reference Number is a unique identifier generated by buyer for all Collect/WePay shipments when you submit a transportation request. This field is mandatory for Collect/WePay shipments."
+          "description": "The unique identifier generated by the buyer for all Collect/WePay shipments when you submit a transportation request. This field is mandatory for Collect/WePay shipments."
         },
         "transactionDate": {
           "type": "string",
@@ -2266,19 +2266,19 @@
           "x-docgen-enum-table-extension": [
             {
               "value": "Created",
-              "description": "Shipment request was received by buyer."
+              "description": "Shipment request was received by the buyer."
             },
             {
               "value": "Transportation requested",
-              "description": "Buyer to confirm with the carrier for pickup"
+              "description": "Buyer is confirming carrier pickup."
             },
             {
               "value": "Carrier assigned",
-              "description": "Shipment is assigned to a carrier for pickup from vendor warehouse to Buyer FC / Warehouse."
+              "description": "Shipment is assigned to a carrier for pickup from the vendor warehouse to the buyer fulfillment center or warehouse."
             },
             {
               "value": "Shipped",
-              "description": "Shipment sent to buyer warehouse."
+              "description": "Shipment was sent to the buyer warehouse."
             }
           ]
         },
@@ -2289,7 +2289,7 @@
         },
         "shipmentStatusDetails": {
           "type": "array",
-          "description": "Indicates the list of current shipment status details and when the last update was received from carrier this is available on shipment Details response.",
+          "description": "A list of shipment status details, including the timestamp of the last carrier update.",
           "items": {
             "$ref": "#/definitions/ShipmentStatusDetails"
           }
@@ -2297,17 +2297,17 @@
         "shipmentCreateDate": {
           "type": "string",
           "format": "date-time",
-          "description": "The date and time of the shipment request created by vendor."
+          "description": "The date and time of the shipment request created by the vendor."
         },
         "shipmentConfirmDate": {
           "type": "string",
           "format": "date-time",
-          "description": "The date and time of the departure of the shipment from the vendor's location. Vendors are requested to send ASNs within 30 minutes of departure from their warehouse/distribution center or at least 6 hours prior to the appointment time at the Buyer destination warehouse, whichever is sooner. Shipped date mentioned in the shipment confirmation should not be in the future."
+          "description": "The date and time of the departure of the shipment from the vendor's location. Should not be in the future. Vendors send the ASN within 30 minutes of the departure from their warehouse or distribution center, or at least 6 hours prior to the appointment time at the buyer destination warehouse, whichever is sooner."
         },
         "packageLabelCreateDate": {
           "type": "string",
           "format": "date-time",
-          "description": "The date and time of the package label created for the shipment by buyer."
+          "description": "The date and time of the package label created for the shipment by the buyer."
         },
         "shipmentFreightTerm": {
           "type": "string",
@@ -2319,37 +2319,37 @@
           "x-docgen-enum-table-extension": [
             {
               "value": "Collect",
-              "description": "Buyer Pays / We Pay for the the transportation. Buyer pays for the shipment and provides Vendor and picks up shipment from vendor warehouse / location"
+              "description": "The buyer pays for the shipment (WePay) and picks up the shipment from the vendor warehouse or location."
             },
             {
               "value": "Prepaid",
-              "description": "Vendor pays / They Pay for the transportation. Vendor pays for the shipment and ships the goods to buyer warehouse / location"
+              "description": "The vendor pays for the transportation (TheyPay) and ships the goods to the buyer warehouse or location."
             }
           ]
         },
         "sellingParty": {
-          "description": "Name/Address and tax details of the selling party.",
+          "description": "The name, address, and tax details of the selling party.",
           "$ref": "#/definitions/PartyIdentification"
         },
         "shipFromParty": {
-          "description": "Name/Address and tax details of the ship from party.",
+          "description": "The name, address, and tax details of the ship-from party.",
           "$ref": "#/definitions/PartyIdentification"
         },
         "shipToParty": {
-          "description": "Name/Address of the destination warehouse where the shipment is being shipped to.",
+          "description": "The name and address of the destination warehouse where the shipment is shipped.",
           "$ref": "#/definitions/PartyIdentification"
         },
         "shipmentMeasurements": {
-          "description": "Indicates the shipment measurement details on how many cartons and pallets and the total transportation weight and volume as part of this request. This is a mandatory detail which will help determining the transportation cost, truck allocations and route determination efficiently.",
+          "description": "The shipment measurement details, including the number of cartons and pallets and the total transportation weight and volume. This information is required to determine transportation cost, truck allocation, and route planning.",
           "$ref": "#/definitions/TransportShipmentMeasurements"
         },
         "collectFreightPickupDetails": {
-          "description": "Indicates the earliest pickup date for the transportation from vendor warehouse. This information is mandatory to be filled for requesting transportation from Buyer (WePay/Collect).",
+          "description": "The earliest pickup date for transportation from the vendor warehouse. This field is required when you request transportation from the buyer (WePay/Collect).",
           "$ref": "#/definitions/CollectFreightPickupDetails"
         },
         "purchaseOrders": {
           "type": "array",
-          "description": "Indicates the purchase orders involved for the transportation request. This group is an array create 1 for each PO and list their corresponding items. This information is used for deciding the route,truck allocation and storage efficiently. This is a mandatory information for Buyer performing transportation from vendor warehouse (WePay/Collect)",
+          "description": "Indicates the purchase orders involved in the transportation request. This is an array; create one entry for each purchase order and list its corresponding items. This information is used to plan the route, truck allocation, and storage efficiently. It is required when the buyer performs transportation from the vendor warehouse (WePay/Collect).",
           "items": {
             "$ref": "#/definitions/PurchaseOrders"
           }
@@ -2366,7 +2366,7 @@
           }
         },
         "transportationDetails": {
-          "description": "Transportation details this a mandatory information which states delivery date, shipping date and carrier details.",
+          "description": "Transportation details. This is required and includes the delivery date, shipping date, and carrier details.",
           "$ref": "#/definitions/TransportationDetails"
         }
       }
@@ -2381,7 +2381,7 @@
           "description": "Date on which label is created."
         },
         "shipmentInformation": {
-          "description": "Indicates the shipment Information details like warehouse and business reference details like ARN, Selling Party detail and Vendor Warehouse details",
+          "description": "Indicates the shipment information, including warehouse and business reference details such as the Amazon reference number (ARN), selling party details, and vendor warehouse details.",
           "$ref": "#/definitions/ShipmentInformation"
         },
         "labelData": {
@@ -2419,7 +2419,7 @@
       "type": "object",
       "properties": {
         "vendorDetails": {
-          "description": "Vendor Details requesting for Shipment Label",
+          "description": "Vendor details requesting the shipment label.",
           "$ref": "#/definitions/VendorDetails"
         },
         "buyerReferenceNumber": {
@@ -2436,11 +2436,11 @@
         },
         "warehouseId": {
           "type": "string",
-          "description": "Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier."
+          "description": "Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier."
         },
         "masterTrackingId": {
           "type": "string",
-          "description": "Unique Id with  which  the shipment can be tracked for Small Parcels."
+          "description": "Unique Id with which the shipment can be tracked for Small Parcels."
         },
         "totalLabelCount": {
           "type": "integer",
@@ -2484,7 +2484,7 @@
           "description": "The base-64 encoded string that represents the shipment label."
         }
       },
-      "description": "Label details as part of the transport label response"
+      "description": "Label details included in the transport label response."
     },
     "VendorDetails": {
       "type": "object",
@@ -2495,10 +2495,10 @@
         },
         "vendorShipmentIdentifier": {
           "type": "string",
-          "description": "Unique vendor shipment id which is not used in last 365 days"
+          "description": "Unique vendor shipment ID that has not been used in the last 365 days."
         }
       },
-      "description": "Vendor Details as part of Label response."
+      "description": "Vendor details included in the label response."
     },
     "ShipmentStatusDetails": {
       "type": "object",
@@ -2519,15 +2519,15 @@
             },
             {
               "value": "Transportation requested",
-              "description": "Buyer to confirm with the carrier for pickup"
+              "description": "The buyer confirms pickup with the carrier."
             },
             {
               "value": "Carrier assigned",
-              "description": "Shipment is assigned to a carrier for pickup from vendor warehouse to Buyer FC / Warehouse."
+              "description": "The shipment is assigned to a carrier for pickup from the vendor warehouse to the buyer fulfillment center or warehouse."
             },
             {
               "value": "Shipped",
-              "description": "Shipment done to buyer warehouse."
+              "description": "The shipment was sent to the buyer warehouse."
             }
           ]
         },
@@ -2581,7 +2581,7 @@
         "carrierAssignmentDate": {
           "type": "string",
           "format": "date-time",
-          "description": "Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors."
+          "description": "Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors."
         }
       },
       "description": "Transport Request pickup date from Vendor Warehouse by Buyer"
@@ -2596,7 +2596,7 @@
         "purchaseOrderDate": {
           "type": "string",
           "format": "date-time",
-          "description": "Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment."
+          "description": "The date the purchase order was placed in ISO 8601 date-time format."
         },
         "shipWindow": {
           "type": "string",
@@ -2678,12 +2678,12 @@
           "description": "Date on which shipment will be delivered from Vendor to Buyer"
         },
         "carrierDetails": {
-          "description": "Indicates the carrier details and their contact informations",
+          "description": "Indicates the carrier details and their contact information",
           "$ref": "#/definitions/CarrierDetails"
         },
         "billOfLadingNumber": {
           "type": "string",
-          "description": "The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL numer is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field."
+          "description": "The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL number is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field."
         }
       }
     },
@@ -2697,7 +2697,7 @@
         },
         "carrierShipmentReferenceNumber": {
           "type": "string",
-          "description": "The field also known as PRO number is a unique number assigned by the carrier. It is used to identify and track the shipment that goes out for delivery. This field is mandatory for UA, CA, MX shipment confirmations."
+          "description": "The field also known as PRO number is a unique number assigned by the carrier. It is used to identify and track the shipment that goes out for delivery. This field is mandatory for US, CA, MX shipment confirmations."
         },
         "transportationMode": {
           "type": "string",
@@ -2724,13 +2724,13 @@
         },
         "billOfLadingNumber": {
           "type": "string",
-          "description": "The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL numer is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field."
+          "description": "The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL number is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field."
         }
       }
     },
     "CarrierDetails": {
       "type": "object",
-      "description": "Indicates the carrier details and their contact informations",
+      "description": "Indicates the carrier details and their contact information.",
       "properties": {
         "name": {
           "type": "string",
@@ -3157,7 +3157,7 @@
           "$ref": "#/definitions/RegulationReferences"
         },
         "expiry": {
-          "description": "Expiry refers to the collection of dates required  for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.",
+          "description": "Expiry refers to the collection of dates required for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.",
           "$ref": "#/definitions/Expiry"
         },
         "maximumRetailPrice": {
@@ -3193,7 +3193,7 @@
           ]
         }
       },
-      "description": "Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate."
+      "description": "Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate."
     },
     "PackageItemDetails": {
       "type": "object",
@@ -3211,7 +3211,7 @@
           "$ref": "#/definitions/Expiry"
         }
       },
-      "description": "Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate."
+      "description": "Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate."
     },
     "ContainerIdentification": {
       "type": "object",
@@ -3269,7 +3269,7 @@
       "properties": {
         "itemReference": {
           "type": "string",
-          "description": "The reference number for the item. Please provide the itemSequenceNumber from the 'items' segment to refer to that item's details here."
+          "description": "The reference number for the item. Provide the `itemSequenceNumber` from the 'items' segment to refer to that item's details here."
         },
         "shippedQuantity": {
           "description": "Total item quantity shipped in this carton/pallet.",
@@ -3294,7 +3294,7 @@
         },
         "cartonReferenceNumbers": {
           "type": "array",
-          "description": "Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the cartonSequenceNumber from the 'cartons' segment to refer to that carton's details here.",
+          "description": "Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the `cartonSequenceNumber` from the 'cartons' segment to refer to that carton's details here.",
           "items": {
             "type": "string"
           }
@@ -3646,7 +3646,7 @@
     },
     "Decimal": {
       "type": "string",
-      "description": "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`."
+      "description": "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`."
     },
     "ItemQuantity": {
       "type": "object",
@@ -3657,7 +3657,7 @@
       "properties": {
         "amount": {
           "type": "integer",
-          "description": "Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level."
+          "description": "Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level."
         },
         "unitOfMeasure": {
           "type": "string",
@@ -3752,7 +3752,7 @@
     },
     "Expiry": {
       "type": "object",
-      "description": "Expiry refers to the collection of dates required  for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.",
+      "description": "Expiry refers to the collection of dates required for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.",
       "properties": {
         "manufacturerDate": {
           "type": "string",
