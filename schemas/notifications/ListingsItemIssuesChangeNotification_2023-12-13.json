@@ -23,7 +23,61 @@
           "LISTING_SUPPRESSED",
           "ATTRIBUTE_SUPPRESSED",
           "CATALOG_ITEM_REMOVED"
-        ]
+        ],
+        "Issues": [
+          {
+            "code": "90244",
+            "message": "We can't accept the Shelf life you entered for product_expiration_type. To fix this, select an approved value from the list for your product category and resubmit.",
+            "severity": "ERROR",
+            "attributeNames": [
+              "product_expiration_type"
+            ],
+            "categories": [
+              "PRODUCT"
+            ],
+            "enforcements": {
+              "actions": [
+                {
+                  "action": "LISTING_SUPPRESSED"
+                },
+                {
+                  "action": "ATTRIBUTE_SUPPRESSED"
+                },
+                {
+                  "action": "CATALOG_ITEM_REMOVED"
+                },
+                {
+                  "action": "SEARCH_SUPPRESSED"
+                }
+              ],
+              "exemption": {
+                "status": "NOT_EXEMPT"
+              }
+            },
+            "marketplaceIds": [
+              "ATVPDKIKX0DER"
+            ]
+          },
+          {
+            "code": "18448",
+            "message": "Your submission is missing few key attributes: directions. Missing these attributes do not block your product from being displayed on Amazon. However it impacts the overall quality of your listing.",
+            "severity": "WARNING",
+            "attributeNames": [
+              "directions"
+            ],
+            "categories": [
+              "MISSING_ATTRIBUTE",
+              "PRODUCT"
+            ],
+            "marketplaceIds": [
+              "ATVPDKIKX0DER"
+            ]
+          }
+        ],
+        "Locale": "en_US",
+        "IssuesCoverage": "COMPLETE",
+        "TotalIssueCount": 2,
+        "IncludedIssueCount": 2
       },
       "NotificationMetadata": {
         "ApplicationId": "amzn1.sellerapps.app.f108f511-eeac-46a6-b125-bcb752069ed0",
@@ -92,13 +146,72 @@
             "LISTING_SUPPRESSED",
             "ATTRIBUTE_SUPPRESSED",
             "CATALOG_ITEM_REMOVED"
-          ]
+          ],
+          "Issues": [
+            {
+              "code": "90244",
+              "message": "We can't accept the Shelf life you entered for product_expiration_type. To fix this, select an approved value from the list for your product category and resubmit.",
+              "severity": "ERROR",
+              "attributeNames": [
+                "product_expiration_type"
+              ],
+              "categories": [
+                "PRODUCT"
+              ],
+              "enforcements": {
+                "actions": [
+                  {
+                    "action": "LISTING_SUPPRESSED"
+                  },
+                  {
+                    "action": "ATTRIBUTE_SUPPRESSED"
+                  },
+                  {
+                    "action": "CATALOG_ITEM_REMOVED"
+                  },
+                  {
+                    "action": "SEARCH_SUPPRESSED"
+                  }
+                ],
+                "exemption": {
+                  "status": "NOT_EXEMPT"
+                }
+              },
+              "marketplaceIds": [
+                "ATVPDKIKX0DER"
+              ]
+            },
+            {
+              "code": "18448",
+              "message": "Your submission is missing few key attributes: directions. Missing these attributes do not block your product from being displayed on Amazon. However it impacts the overall quality of your listing.",
+              "severity": "WARNING",
+              "attributeNames": [
+                "directions"
+              ],
+              "categories": [
+                "MISSING_ATTRIBUTE",
+                "PRODUCT"
+              ],
+              "marketplaceIds": [
+                "ATVPDKIKX0DER"
+              ]
+            }
+          ],
+          "Locale": "en_US",
+          "IssuesCoverage": "COMPLETE",
+          "TotalIssueCount": 2,
+          "IncludedIssueCount": 2
         }
       ],
       "required": [
         "SellerId",
         "Sku",
-        "Severities"
+        "Severities",
+        "Issues",
+        "Locale",
+        "IssuesCoverage",
+        "TotalIssueCount",
+        "IncludedIssueCount"
       ],
       "properties": {
         "SellerId": {
@@ -183,6 +296,366 @@
               "ATTRIBUTE_SUPPRESSED",
               "CATALOG_ITEM_REMOVED"
             ]
+          ]
+        },
+        "Issues": {
+          "type": "array",
+          "title": "Issues",
+          "description": "Array of issues currently associated with the affected listings item, ordered by severity (highest first) and then by last update time (newest first). If not all issues fit in the notification, the issues at the end of this order are omitted and `IssuesCoverage` is set to `PARTIAL`.",
+          "items": {
+            "type": "object",
+            "title": "Issue",
+            "description": "An issue with a listings item.",
+            "examples": [
+              {
+                "code": "90244",
+                "message": "We can't accept the Shelf life you entered for product_expiration_type. To fix this, select an approved value from the list for your product category and resubmit.",
+                "severity": "ERROR",
+                "attributeNames": [
+                  "product_expiration_type"
+                ],
+                "categories": [
+                  "PRODUCT"
+                ],
+                "enforcements": {
+                  "actions": [
+                    {
+                      "action": "LISTING_SUPPRESSED"
+                    },
+                    {
+                      "action": "ATTRIBUTE_SUPPRESSED"
+                    },
+                    {
+                      "action": "CATALOG_ITEM_REMOVED"
+                    },
+                    {
+                      "action": "SEARCH_SUPPRESSED"
+                    }
+                  ],
+                  "exemption": {
+                    "status": "NOT_EXEMPT"
+                  }
+                },
+                "marketplaceIds": [
+                  "ATVPDKIKX0DER"
+                ]
+              }
+            ],
+            "required": [
+              "code",
+              "message",
+              "severity",
+              "categories"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "title": "Code",
+                "description": "An issue code that identifies the type of issue.",
+                "examples": [
+                  "90244"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "title": "Message",
+                "description": "A message that describes the issue.",
+                "examples": [
+                  "We can't accept the Shelf life you entered for product_expiration_type. To fix this, select an approved value from the list for your product category and resubmit."
+                ]
+              },
+              "severity": {
+                "type": "string",
+                "title": "Severity",
+                "description": "The severity of the issue.",
+                "enum": [
+                  "ERROR",
+                  "WARNING",
+                  "INFO"
+                ],
+                "x-docgen-enum-table-extension": [
+                  {
+                    "value": "ERROR",
+                    "description": "Indicates an issue has occurred preventing the submission from processing, such as a validation error."
+                  },
+                  {
+                    "value": "WARNING",
+                    "description": "Indicates an issue has occurred that should be reviewed, but has not prevented the submission from processing."
+                  },
+                  {
+                    "value": "INFO",
+                    "description": "Indicates additional information has been provided that should be reviewed."
+                  }
+                ],
+                "examples": [
+                  "ERROR"
+                ]
+              },
+              "attributeNames": {
+                "type": "array",
+                "title": "Attribute Names",
+                "description": "Names of the attributes that are associated with the issue, if applicable.",
+                "items": {
+                  "type": "string"
+                },
+                "examples": [
+                  [
+                    "product_expiration_type"
+                  ]
+                ]
+              },
+              "categories": {
+                "type": "array",
+                "title": "Categories",
+                "description": "List of issue categories.",
+                "items": {
+                  "type": "string",
+                  "x-docgen-enum-table-extension": [
+                    {
+                      "value": "INVALID_ATTRIBUTE",
+                      "description": "One or more attributes are invalid."
+                    },
+                    {
+                      "value": "MISSING_ATTRIBUTE",
+                      "description": "One or more required attributes are missing."
+                    },
+                    {
+                      "value": "INVALID_IMAGE",
+                      "description": "One or more images are invalid."
+                    },
+                    {
+                      "value": "MISSING_IMAGE",
+                      "description": "One or more required images are missing."
+                    },
+                    {
+                      "value": "INVALID_PRICE",
+                      "description": "One or more price attributes are invalid."
+                    },
+                    {
+                      "value": "MISSING_PRICE",
+                      "description": "One or more required price attributes are missing."
+                    },
+                    {
+                      "value": "DUPLICATE",
+                      "description": "The listing has potential duplicate problems, such as this ASIN potentially being a duplicate of another ASIN."
+                    },
+                    {
+                      "value": "QUALIFICATION_REQUIRED",
+                      "description": "Approval or qualification is required to list the product."
+                    },
+                    {
+                      "value": "PRODUCT",
+                      "description": "Issue applies to the product (ASIN)."
+                    },
+                    {
+                      "value": "LISTING",
+                      "description": "Issue applies to the listing (SKU)."
+                    }
+                  ]
+                },
+                "examples": [
+                  [
+                    "MISSING_ATTRIBUTE",
+                    "PRODUCT"
+                  ]
+                ]
+              },
+              "enforcements": {
+                "type": "object",
+                "title": "Enforcements",
+                "description": "Provides information about the enforcement actions taken by Amazon that affect the publishing or status of a listing. It also includes details about any associated exemptions. Not provided when the issue has no enforcement actions.",
+                "examples": [
+                  {
+                    "actions": [
+                      {
+                        "action": "LISTING_SUPPRESSED"
+                      },
+                      {
+                        "action": "SEARCH_SUPPRESSED"
+                      }
+                    ],
+                    "exemption": {
+                      "status": "EXEMPT_UNTIL_EXPIRY_DATE",
+                      "expiryDate": "2026-12-31T00:00:00Z"
+                    }
+                  }
+                ],
+                "required": [
+                  "actions",
+                  "exemption"
+                ],
+                "properties": {
+                  "actions": {
+                    "type": "array",
+                    "title": "Actions",
+                    "description": "List of enforcement actions taken by Amazon that affect the publishing or status of a listing.",
+                    "items": {
+                      "type": "object",
+                      "title": "Enforcement Action",
+                      "description": "The enforcement action taken by Amazon that affects the publishing or status of a listing.",
+                      "examples": [
+                        {
+                          "action": "LISTING_SUPPRESSED"
+                        }
+                      ],
+                      "required": [
+                        "action"
+                      ],
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "title": "Action",
+                          "description": "The enforcement action name. \n\nPossible values: \n\n* `LISTING_SUPPRESSED` - This enforcement takes down the current listing item's buyability. \n\n* `ATTRIBUTE_SUPPRESSED` - An attribute's value on the listing item is invalid, which causes it to be rejected by Amazon. \n\n* `CATALOG_ITEM_REMOVED` - This catalog item is inactive on Amazon, and all offers against it in the applicable Amazon store are non-buyable. \n\n* `SEARCH_SUPPRESSED` - This value indicates that the catalog item is hidden from search results.",
+                          "examples": [
+                            "LISTING_SUPPRESSED"
+                          ]
+                        }
+                      }
+                    },
+                    "examples": [
+                      [
+                        {
+                          "action": "LISTING_SUPPRESSED"
+                        },
+                        {
+                          "action": "SEARCH_SUPPRESSED"
+                        }
+                      ]
+                    ]
+                  },
+                  "exemption": {
+                    "type": "object",
+                    "title": "Exemption",
+                    "description": "The `exemption` field serves to convey the status of enforcement actions by Amazon.",
+                    "examples": [
+                      {
+                        "status": "EXEMPT_UNTIL_EXPIRY_DATE",
+                        "expiryDate": "2026-12-31T00:00:00Z"
+                      }
+                    ],
+                    "required": [
+                      "status"
+                    ],
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "title": "Status",
+                        "description": "Indicates the current exemption status for the listed enforcement actions. It can take values such as `EXEMPT`, signifying permanent exemption, `EXEMPT_UNTIL_EXPIRY_DATE` indicating temporary exemption until a specified date, or `NOT_EXEMPT` signifying no exemptions, and enforcement actions were already applied.",
+                        "enum": [
+                          "EXEMPT",
+                          "EXEMPT_UNTIL_EXPIRY_DATE",
+                          "NOT_EXEMPT"
+                        ],
+                        "x-docgen-enum-table-extension": [
+                          {
+                            "value": "EXEMPT",
+                            "description": "This status is assigned to a product listing when it has been exempted from the listed enforcement actions. In cases of `EXEMPT`, Amazon acknowledges the existence of enforcement actions but assures the user that these actions are not applied to the listing. The user is advised to consider addressing the issue, although enforcement actions are not taken."
+                          },
+                          {
+                            "value": "EXEMPT_UNTIL_EXPIRY_DATE",
+                            "description": "This status indicates that a product listing has been granted a temporary exemption from the listed enforcement actions. The exemption remains in effect until a specified expiry date. After this date, Amazon enforces the listed actions. The `expiryDate` field provides the timestamp indicating when the temporary exemption ends, adhering to the ISO 8601 format."
+                          },
+                          {
+                            "value": "NOT_EXEMPT",
+                            "description": "This status is assigned to a product listing when it has no exemptions from the listed enforcement actions. When the status is `NOT_EXEMPT`, it signifies that Amazon has already taken the specified enforcement actions. There is no exemption in place, and the listed actions are actively enforced."
+                          }
+                        ],
+                        "examples": [
+                          "EXEMPT_UNTIL_EXPIRY_DATE"
+                        ]
+                      },
+                      "expiryDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Expiry Date",
+                        "description": "The timestamp, in ISO 8601 format, that specifies when the temporary exemption expires and Amazon begins enforcing the listed actions.",
+                        "examples": [
+                          "2026-12-31T00:00:00Z"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "marketplaceIds": {
+                "type": "array",
+                "title": "Marketplace IDs",
+                "description": "List of Amazon store identifiers.",
+                "items": {
+                  "type": "string"
+                },
+                "examples": [
+                  [
+                    "ATVPDKIKX0DER"
+                  ]
+                ]
+              }
+            }
+          },
+          "examples": [
+            [
+              {
+                "code": "18448",
+                "message": "Your submission is missing few key attributes: directions. Missing these attributes do not block your product from being displayed on Amazon. However it impacts the overall quality of your listing.",
+                "severity": "WARNING",
+                "attributeNames": [
+                  "directions"
+                ],
+                "categories": [
+                  "MISSING_ATTRIBUTE",
+                  "PRODUCT"
+                ],
+                "marketplaceIds": [
+                  "ATVPDKIKX0DER"
+                ]
+              }
+            ]
+          ]
+        },
+        "Locale": {
+          "type": "string",
+          "title": "Locale",
+          "description": "The locale of the issue messages in `Issues`. This value is provided even when `Issues` is empty.",
+          "examples": [
+            "en_US"
+          ]
+        },
+        "IssuesCoverage": {
+          "type": "string",
+          "title": "Issues Coverage",
+          "description": "Indicates whether `Issues` contains all issues associated with the affected listings item. This value is provided even when `Issues` is empty.",
+          "enum": [
+            "COMPLETE",
+            "PARTIAL"
+          ],
+          "x-docgen-enum-table-extension": [
+            {
+              "value": "COMPLETE",
+              "description": "When provided, `Issues` contains all issues associated with the listings item."
+            },
+            {
+              "value": "PARTIAL",
+              "description": "When provided, some issues are not included in `Issues`. Use the [`getListingsItem`](https://developer-docs.amazon.com/sp-api/reference/getlistingsitem) operation to retrieve all issues."
+            }
+          ],
+          "examples": [
+            "COMPLETE"
+          ]
+        },
+        "TotalIssueCount": {
+          "type": "integer",
+          "title": "Total Issue Count",
+          "description": "The total number of issues associated with the affected listings item. This value is provided even when `Issues` is empty.",
+          "examples": [
+            2
+          ]
+        },
+        "IncludedIssueCount": {
+          "type": "integer",
+          "title": "Included Issue Count",
+          "description": "The number of issues included in `Issues`. This value is provided even when `Issues` is empty.",
+          "examples": [
+            2
           ]
         }
       }
