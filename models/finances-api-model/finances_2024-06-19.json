@@ -1087,8 +1087,8 @@
         "contexts": [
           {
             "contextType": "AmazonPayContext",
-            "storeName": "Store 1",
-            "orderType": "Order Type",
+            "sellerStoreName": "Seller Store",
+            "providerId": "10000000003",
             "channel": "MFN"
           }
         ]
@@ -1146,9 +1146,7 @@
             "TRANSFER_ID",
             "DEFERRED_TRANSACTION_ID",
             "RELEASE_TRANSACTION_ID",
-            "SETTLEMENT_ID",
-            "ADJUSTMENT_EVENT_ID",
-            "SELLER_REMOVAL_ORDER_ID"
+            "SETTLEMENT_ID"
           ],
           "x-docgen-enum-table-extension": [
             {
@@ -1190,14 +1188,6 @@
             {
               "value": "RELEASE_TRANSACTION_ID",
               "description": "The transaction ID for the related released transaction"
-            },
-            {
-              "value": "ADJUSTMENT_EVENT_ID",
-              "description": "The identifier of the adjustment event that is associated with the transaction."
-            },
-            {
-              "value": "SELLER_REMOVAL_ORDER_ID",
-              "description": "The seller-provided removal order identifier that is associated with the transaction."
             }
           ]
         },
@@ -1284,8 +1274,7 @@
             "ORDER_ADJUSTMENT_ITEM_ID",
             "COUPON_ID",
             "REMOVAL_SHIPMENT_ITEM_ID",
-            "TRANSACTION_ID",
-            "INVOICE_ID"
+            "TRANSACTION_ID"
           ],
           "x-docgen-enum-table-extension": [
             {
@@ -1303,10 +1292,6 @@
             {
               "value": "TRANSACTION_ID",
               "description": "The transaction ID of the item."
-            },
-            {
-              "value": "INVOICE_ID",
-              "description": "The `InvoiceId` that is associated with the item."
             }
           ]
         },
@@ -1414,6 +1399,15 @@
         },
         {
           "$ref": "#/definitions/TimeRangeContext"
+        },
+        {
+          "$ref": "#/definitions/PromotionContext"
+        },
+        {
+          "$ref": "#/definitions/AdjustmentContext"
+        },
+        {
+          "$ref": "#/definitions/OrderContext"
         }
       ],
       "x-example": [
@@ -1426,8 +1420,8 @@
         },
         {
           "contextType": "AmazonPayContext",
-          "storeName": "Store 1",
-          "orderType": "Order Type",
+          "sellerStoreName": "Seller Store",
+          "providerId": "10000000003",
           "channel": "MFN"
         }
       ]
@@ -1467,21 +1461,31 @@
       "properties": {
         "storeName": {
           "type": "string",
-          "description": "The name of the store that is related to the transaction."
+          "description": "**Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction."
         },
         "orderType": {
           "type": "string",
-          "description": "The order type of the transaction."
+          "description": "**Deprecated.** Not returned. The order type of the transaction."
         },
         "channel": {
           "type": "string",
-          "description": "The channel of the transaction. For example: `MFN`."
+          "description": "The sales channel for the transaction."
+        },
+        "sellerStoreName": {
+          "type": "string",
+          "description": "The seller's store name where the payment event occurred."
+        },
+        "providerId": {
+          "type": "string",
+          "description": "The Amazon-defined identifier of the solution provider."
         }
       },
       "example": {
         "storeName": "Store 1",
         "orderType": "Order Type",
-        "channel": "MFN"
+        "channel": "MFN",
+        "sellerStoreName": "Seller Store",
+        "providerId": "10000000003"
       }
     },
     "PaymentsContext": {
@@ -1490,26 +1494,39 @@
       "properties": {
         "paymentType": {
           "type": "string",
-          "description": "The type of payment."
+          "description": "**Deprecated.** Not returned. The type of payment."
         },
         "paymentMethod": {
           "type": "string",
-          "description": "The method of payment."
+          "description": "**Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment."
         },
         "paymentReference": {
           "type": "string",
-          "description": "The reference number of the payment."
+          "description": "**Deprecated.** Not returned. The reference number of the payment."
         },
         "paymentDate": {
           "$ref": "#/definitions/Date",
-          "description": "The date of the payment."
+          "description": "**Deprecated.** Not returned. The date of the payment."
+        },
+        "payments": {
+          "type": "array",
+          "description": "The payment instruments that were charged for the transaction. There is one entry per instrument.",
+          "items": {
+            "$ref": "#/definitions/Payment"
+          }
         }
       },
       "example": {
         "paymentType": "Debit Card",
         "paymentMethod": "BANK",
         "paymentReference": "XXXXX123",
-        "paymentDate": "2020-07-14T03:35:13.214Z"
+        "paymentDate": "2020-07-14T03:35:13.214Z",
+        "payments": [
+          {
+            "paymentMethod": "Visa",
+            "accountTail": "1234"
+          }
+        ]
       }
     },
     "DeferredContext": {
@@ -1573,6 +1590,136 @@
       "example": {
         "startTime": "2020-07-14T03:35:13.214Z",
         "endTime": "2020-07-14T03:35:13.214Z"
+      }
+    },
+    "Payment": {
+      "description": "A payment instrument that was charged for a transaction.",
+      "type": "object",
+      "properties": {
+        "paymentMethod": {
+          "type": "string",
+          "description": "The type of payment instrument.\n\n**Example:** `Visa`"
+        },
+        "accountTail": {
+          "type": "string",
+          "description": "The last four digits of the payment instrument."
+        }
+      },
+      "example": {
+        "paymentMethod": "Visa",
+        "accountTail": "1234"
+      }
+    },
+    "PromotionContext": {
+      "description": "Additional information about promotions.",
+      "type": "object",
+      "properties": {
+        "promotions": {
+          "type": "array",
+          "description": "The promotions that are applied, with their details.",
+          "items": {
+            "$ref": "#/definitions/Promotion"
+          }
+        }
+      },
+      "example": {
+        "promotions": [
+          {
+            "promotionId": "a1b2c3d4-0000-0000-0000-000000000001",
+            "promotionType": "Coupon"
+          }
+        ]
+      }
+    },
+    "Promotion": {
+      "description": "Details of an applied promotion, such as its identifier, type, and description.",
+      "type": "object",
+      "properties": {
+        "promotionId": {
+          "type": "string",
+          "description": "An identifier for the promotion."
+        },
+        "promotionType": {
+          "type": "string",
+          "description": "The type of promotion.\n\n**Example:** `Coupon`"
+        },
+        "promotionDescription": {
+          "type": "string",
+          "description": "The description of the promotion."
+        },
+        "promotionDetails": {
+          "description": "Additional details for the promotion.",
+          "$ref": "#/definitions/PromotionDetails"
+        }
+      },
+      "example": {
+        "promotionId": "a1b2c3d4-0000-0000-0000-000000000001",
+        "promotionType": "Coupon",
+        "promotionDescription": "Save 10% on Product A",
+        "promotionDetails": {
+          "paymentEventId": "a1b2c3d4-0000-0000-0000-000000000001_2026-01-06_redemption",
+          "redemptionCount": 2
+        }
+      }
+    },
+    "PromotionDetails": {
+      "description": "Additional details for the promotion.",
+      "type": "object",
+      "properties": {
+        "paymentEventId": {
+          "type": "string",
+          "description": "The identifier of the payment event that the promotion is associated with."
+        },
+        "redemptionCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The number of times the promotion was redeemed."
+        }
+      },
+      "example": {
+        "paymentEventId": "a1b2c3d4-0000-0000-0000-000000000001_2026-01-06_redemption",
+        "redemptionCount": 2
+      }
+    },
+    "AdjustmentContext": {
+      "description": "Additional information about an adjustment or reimbursement.",
+      "type": "object",
+      "properties": {
+        "adjustmentId": {
+          "type": "string",
+          "description": "The identifier of the adjustment or reimbursement."
+        },
+        "claimId": {
+          "type": "string",
+          "description": "The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim."
+        },
+        "reasonCode": {
+          "type": "string",
+          "description": "The reason code for the adjustment."
+        },
+        "reasonDescription": {
+          "type": "string",
+          "description": "The description of the reason code."
+        }
+      },
+      "example": {
+        "adjustmentId": "10000000001",
+        "claimId": "10000000002",
+        "reasonCode": "BuyerNeverReceived",
+        "reasonDescription": "Buyer never received the item"
+      }
+    },
+    "OrderContext": {
+      "description": "Additional information about the order.",
+      "type": "object",
+      "properties": {
+        "sellerOrderId": {
+          "type": "string",
+          "description": "The order identifier that the seller assigned to the order."
+        }
+      },
+      "example": {
+        "sellerOrderId": "123-1234567-1234567"
       }
     },
     "ListBalancesResponse": {
