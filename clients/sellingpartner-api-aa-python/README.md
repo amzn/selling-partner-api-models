@@ -59,7 +59,7 @@ Now that you have completed the required setup, the next step is to generate the
 2. Run the following command in your terminal to generate client code. Make sure to replace the paths and API model with your settings.
 
 ```
- java -jar /[path_to_swagger_jar]/swagger-codegen-cli.jar generate -l python -t /[path_to_mustach_resources]/resources/ -D packageName=swagger_client -o /[path_to_client_folder]/client/[SP-API_NAME] -i /[path_to_model_folder]/models/[SP-API_NAME]/SP-API.json
+ java -jar /[path_to_swagger_jar]/swagger-codegen-cli.jar generate -l python -t /[path_to_mustache_resources]/resources/ -D packageName=swagger_client -o /[path_to_client_folder]/client/[SP-API_NAME] -i /[path_to_model_folder]/models/[SP-API_NAME]/SP-API.json
 ```
 
 Now that you have generated a Python client, you need to integrate the authentication model.
@@ -131,7 +131,7 @@ The following is an example of how to use the Python SDK with the Orders API to 
 
 A status code of 200 means the API call was successful.
 
-## Step 6. Connect to the Selling Partner API using the generated the Python SDK
+## Step 6. Connect to the Selling Partner API using the generated Python SDK
 
 Run the following commands in your terminal to build and install your SDK locally:
 
